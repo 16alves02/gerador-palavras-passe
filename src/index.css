@@ -691,3 +691,38 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .primary-button:active, .secondary-button:active, .visibility-button:active { transform: none; }
 }
+
+/* ---------- Idioma PT/EN: interruptor de instrumento, sem enfeite ---------- */
+
+.lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.1rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.lang-toggle button {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.42rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.lang-toggle button + button { border-left: 1.5px solid var(--line-strong); }
+.lang-toggle button:hover { color: var(--ink); }
+.lang-toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.lang-toggle button:focus-visible { outline-offset: -3px; }

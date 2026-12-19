@@ -8,7 +8,7 @@ Gerador de palavras-passe fortes que corre **100% no browser**: sem conta, sem s
 
 ![Vista mobile](https://gerador-palavras-passe-16alves02.vercel.app/screenshot-mobile.png)
 
-![React](https://img.shields.io/badge/React-19-171A17) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A17) ![Vite](https://img.shields.io/badge/Vite-8-C24A02) ![Testes](https://img.shields.io/badge/Vitest-23%20testes-1E6B45)
+![React](https://img.shields.io/badge/React-19-171A17) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A17) ![Vite](https://img.shields.io/badge/Vite-8-C24A02) ![Testes](https://img.shields.io/badge/Vitest-28%20testes-1E6B45)
 
 ## O problema
 
@@ -35,6 +35,7 @@ Este projeto resolve isso com uma ferramenta pequena e auditável:
 - **Regenerar** a qualquer momento; mudar as opções gera automaticamente uma nova palavra-passe coerente com a configuração.
 - **Mostrar/ocultar** a palavra-passe.
 - Aviso de privacidade na interface, incluindo o risco da área de transferência partilhada.
+- **Português e inglês** - interruptor PT/EN visível, preferência guardada em `localStorage` (só o idioma, nunca a palavra-passe) e suporte a `?lang=en` / `?lang=pt`; por omissão, português europeu. Título, `lang` do documento, classificações de entropia (Weak / Fair / Strong / Very strong) e formato dos números mudam com o idioma.
 - Responsivo, navegável por teclado, com foco visível, `fieldset`/`legend`, labels associados e respeito por `prefers-reduced-motion`.
 - Identidade visual de **folha de especificação de instrumento**: papel cinzento frio opaco `#E4E7E4`, tinta quase preta `#171A17`, regras duras e superfícies planas sem gradientes, brilhos nem cartões arredondados. O laranja `#C24A02` é só sinal (cursor do slider, foco, aviso da área de transferência); verde/âmbar/vermelho são só o estado da entropia. Sem hero de marketing nem terminal decorativo: o cabeçalho é título mais tabela de especificação (fonte de aleatoriedade, armazenamento, pedidos de rede, comprimento), o resultado e a configuração vivem lado a lado num único instrumento dividido por uma regra, os conjuntos são linhas de tabela com contagens, e o método é uma lista de manual técnico, sem numeração decorativa. Tipografia mono apenas onde há dado - palavra-passe, números, fórmula, exemplos e código - com números tabulares.
 
@@ -61,7 +62,7 @@ Limiares de classificação: `< 45` bits Fraca, `45-64` Razoável, `65-89` Forte
 ### 5. Privacidade por desenho
 
 - A palavra-passe vive apenas na **memória da página** (estado React).
-- Não há `localStorage`, `sessionStorage`, cookies, pedidos de rede nem analytics.
+- Em `localStorage` fica apenas a preferência de idioma PT/EN; não há `sessionStorage`, cookies, pedidos de rede nem analytics, e a palavra-passe nunca é guardada.
 - Não há `console.log` da palavra-passe em lado nenhum.
 - Fechar o separador apaga-a.
 - Copiar coloca-a na área de transferência do sistema - a interface avisa que outras aplicações a podem ler e sugere substituí-la depois de colar num gestor de palavras-passe.
