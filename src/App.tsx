@@ -203,7 +203,7 @@ export default function App() {
             </button>
           </div>
           <p className="readout-meta">
-            {options.length} caracteres · alfabeto de {alphabetSize} ·{" "}
+            {options.length} caracteres, alfabeto de {alphabetSize},{" "}
             {activeCount} {activeCount === 1 ? "conjunto ativo" : "conjuntos ativos"}
           </p>
 
@@ -241,7 +241,7 @@ export default function App() {
 
             <p className="entropy-formula">
               {options.length} × log<sub>2</sub>({alphabetSize}) ={" "}
-              {fmt(entropyBits)} bits · ≈ {fmt(combinationsMantissa)} × 10
+              {fmt(entropyBits)} bits, ≈ {fmt(combinationsMantissa)} × 10
               <sup>{combinationsExponent}</sup> combinações
             </p>
 
@@ -332,7 +332,7 @@ export default function App() {
             <p className="hint">
               A fórmula assume sorteio uniforme e independente por posição. A
               garantia de um carácter de cada conjunto reduz ligeiramente o
-              espaço real, por isso lê o valor como aproximação por cima -
+              espaço efetivo, por isso lê o valor como aproximação por cima -
               serve para comparar configurações, não como garantia.
             </p>
           </div>
@@ -465,7 +465,7 @@ export default function App() {
         <h2 id="metodo-titulo">Método</h2>
         <ol className="method-list">
           <li>
-            <span className="method-number" aria-hidden="true">01</span>
+            
             <h3>Fonte de aleatoriedade</h3>
             <p>
               Cada carácter é sorteado com{" "}
@@ -475,7 +475,7 @@ export default function App() {
             </p>
           </li>
           <li>
-            <span className="method-number" aria-hidden="true">02</span>
+            
             <h3>Sorteio sem viés</h3>
             <p>
               Rejection sampling: os valores que enviesariam o sorteio por
@@ -485,7 +485,7 @@ export default function App() {
             </p>
           </li>
           <li>
-            <span className="method-number" aria-hidden="true">03</span>
+            
             <h3>Onde fica a palavra-passe</h3>
             <p>
               Só na memória desta página. Não há conta, servidor, cookies,
