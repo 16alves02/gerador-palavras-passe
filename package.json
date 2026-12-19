@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Gerador de palavras-passe fortes que corre 100% no browser, com aleatoriedade criptográfica e sem guardar, enviar ou registar a palavra-passe.",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "name": "gerador-palavras-passe",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/gerar-assets.mjs && tsc -b && vite build",
+    "dev": "vite",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
