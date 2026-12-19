@@ -475,7 +475,7 @@ export default function App() {
         {t.skipLink}
       </a>
 
-      <div className="lang-bar">
+      <nav className="lang-bar" aria-label={t.languageLabel}>
         <div className="lang-toggle" role="group" aria-label={t.languageLabel}>
           <button
             type="button"
@@ -494,7 +494,7 @@ export default function App() {
             EN
           </button>
         </div>
-      </div>
+      </nav>
 
       <header className="masthead">
         <div className="masthead-text">
