@@ -8,7 +8,7 @@ Gerador de palavras-passe fortes que corre **100% no browser**: sem conta, sem s
 
 ![Vista mobile](https://gerador-palavras-passe-16alves02.vercel.app/screenshot-mobile.png)
 
-![React](https://img.shields.io/badge/React-19-191919) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-191919) ![Vite](https://img.shields.io/badge/Vite-8-FF6B00) ![Testes](https://img.shields.io/badge/Vitest-23%20testes-FF6B00)
+![React](https://img.shields.io/badge/React-19-171A17) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A17) ![Vite](https://img.shields.io/badge/Vite-8-C24A02) ![Testes](https://img.shields.io/badge/Vitest-23%20testes-1E6B45)
 
 ## O problema
 
@@ -27,14 +27,16 @@ Este projeto resolve isso com uma ferramenta pequena e auditável:
 - Comprimento configurável entre **8 e 64 caracteres** (slider + campo numérico sincronizados).
 - Conjuntos ativáveis: **minúsculas, maiúsculas, dígitos e símbolos**.
 - Garantia de **pelo menos um carácter de cada conjunto ativo**.
-- Opção para **excluir caracteres ambíguos** (`I`, `l`, `1`, `O`, `0`, `|`), mais fácil de ler e ditar.
-- **Entropia estimada em bits** com classificação (Fraca / Razoável / Forte / Muito forte) e medidor visual acessível (`role="meter"`).
+- Opção para **excluir caracteres ambíguos** (`I`, `l`, `1`, `O`, `0`), mais fácil de ler e ditar, com o efeito exato no alfabeto mostrado na interface (por exemplo, de 87 para 82 caracteres com os quatro conjuntos ativos).
+- **Entropia estimada em bits** com classificação (Fraca / Razoável / Forte / Muito forte) e medidor visual acessível (`role="meter"`), com as marcas de 45/65/90 bits nas posições reais da escala de 0 a 128.
+- A entropia é mostrada **com as contas**: a fórmula (`comprimento × log2(alfabeto)`), o número aproximado de combinações, quantos bits soma cada carácter a mais, quantos caracteres faltam para a classe seguinte e a composição da palavra-passe atual por conjunto.
+- Cada conjunto mostra **quantos caracteres contribui** e o alfabeto resultante é somado na interface; o slider de comprimento tem escala calibrada de 8 em 8.
 - **Copiar para a área de transferência** com feedback visível e anunciado a leitores de ecrã (`aria-live`).
 - **Regenerar** a qualquer momento; mudar as opções gera automaticamente uma nova palavra-passe coerente com a configuração.
 - **Mostrar/ocultar** a palavra-passe.
 - Aviso de privacidade na interface, incluindo o risco da área de transferência partilhada.
 - Responsivo, navegável por teclado, com foco visível, `fieldset`/`legend`, labels associados e respeito por `prefers-reduced-motion`.
-- Identidade visual editorial clara alinhada com o portefólio [16alves02](https://16alves02.pages.dev/): creme `#FDFDF1` / `#FAFAF8`, tinta quase preta `#191919`, laranja `#FF6B00` / `#FF6A2A` e cinzentos quentes `#AAA9A1`.
+- Identidade visual de **folha de especificação de instrumento**: papel opaco `#E9E7DF`, tinta quase preta `#171A17`, regras duras e superfícies planas sem gradientes, brilhos nem cartões arredondados. O laranja `#C24A02` é só sinal (cursor do slider, foco, aviso da área de transferência); verde/âmbar/vermelho são só o estado da entropia. Sem hero de marketing nem terminal decorativo: o cabeçalho é título mais tabela de especificação (fonte de aleatoriedade, armazenamento, pedidos de rede, comprimento), o resultado e a configuração vivem lado a lado num único instrumento dividido por uma regra, os conjuntos são linhas de tabela com contagens, e o método é uma lista numerada de manual técnico. Tipografia mono apenas onde há dado - palavra-passe, números, fórmula, exemplos e código - com números tabulares.
 
 ## Decisões de segurança
 
@@ -116,7 +118,7 @@ src/
                        # geração, entropia (sem DOM/React)
     password.test.ts   # testes Vitest
   App.tsx              # interface e estado
-  index.css            # identidade editorial clara
+  index.css            # folha de especificacao: papel, tinta, reguas calibradas
   main.tsx
 index.html
 vite.config.ts         # base './' + configuração Vitest
