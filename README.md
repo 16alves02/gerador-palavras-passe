@@ -8,7 +8,7 @@ Gerador de palavras-passe fortes que corre **100% no browser**: sem conta, sem s
 
 ![Vista mobile](https://gerador-palavras-passe-16alves02.vercel.app/screenshot-mobile.png)
 
-![React](https://img.shields.io/badge/React-19-171A17) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A17) ![Vite](https://img.shields.io/badge/Vite-8-C24A02) ![Testes](https://img.shields.io/badge/Vitest-28%20testes-1E6B45)
+![React](https://img.shields.io/badge/React-19-171A17) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-171A17) ![Vite](https://img.shields.io/badge/Vite-8-C24A02) ![Testes](https://img.shields.io/badge/Vitest-testes-1E6B45)
 
 ## O problema
 
